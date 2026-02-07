@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calories Tracker</title>
+</head>
+<body>
+
+<h2>{% if update_item %}Update Food{% else %}Add Food{% endif %}</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div>
+        <label for="">FOOD NAME</label>
+    <input type="text" name="food_name" 
+           value="{{ update_item.food_name|default:'' }}" required>
+    </div>
+    <div>
+        <label for="">CALORIES</label>
+    <input type="number" name="food_calories" 
+           value="{{ update_item.food_calories|default:'' }}" required>
+    </div>
+    <div>
+    <input type="file" name="image">
+    </div>
+    <div>
+    <button type="submit">
+        {% if update_item %}Update{% else %}Add{% endif %}
+    </button>
+    </div>
+</form>
+
+
+
+<h2>Food List</h2>
+
+<table border="1">
+    <tr>
+        <th>Food</th>
+        <th>Calories</th>
+        <th>Image</th>
+        <!-- <th>Update</th> -->
+        <th>Delete</th>
+    </tr>
+
+    {% for item in data %}
+    <tr>
+        <td>
+            {{ item.food_name }}
+            <a href="{% url 'update' item.id %}"></a>
+        </td>
+        <td>{{ item.food_calories }}
+            <a href="{% url 'update' item.id %}"></a>
+        </td>
+        <td>
+            {% if item.image %}
+                <img src="{{ item.image.url }}" width="80">
+            {% endif %}
+        </td>
+        <td>
+            <a href="{% url 'update' item.id %}">Edit</a>
+        </td>  
+        <td> 
+            <a href="{% url 'delete' item.id %}">Delete</a>
+        </td>
+    </tr>
+    <!-- <tr>
+        <form action="{% url 'update' item.id % }" method="POST">
+            {% csrf_token %}
+            <td>
+                <input type="text" name="food_name" value="{{ item.food_name}}">
+            </td>
+            <td>
+                <input type="number" name="food_calories" value="{{ item.food_calories}}">
+            </td>
+            <td>
+                <img src="{{ item.image.url }}" alt="" width="50px">
+            </td>
+            <td>
+                <button type="submit">Update</button>
+                <a href="{% url 'delete' item.id %}">Delete</a>
+            </td>
+        </form>-->
+ </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
